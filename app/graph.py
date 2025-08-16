@@ -70,7 +70,11 @@ def build_graph():
     def edge_from_planner(state: AgentState):
         return "reporter" if state.done else "tool"
 
-    g.add_edge("planner", edge_from_planner)
+    g.add_conditional_edges("planner", edge_from_planner, {
+        "reporter": "reporter",
+        "tool": "tool",
+    })
+
     # tool → planner
     g.add_edge("tool", "planner")
     # reporter → END
